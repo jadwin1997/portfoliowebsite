@@ -5,92 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jadwin Portfolio
   </title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background-color: #f5f7fa;
-      color: #333;
-    }
-
-    header {
-      background: #1f2937;
-      color: white;
-      padding: 20px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    nav a {
-      color: white;
-      margin-left: 20px;
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
-
-    .container {
-      max-width: 1000px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-
-    section {
-      margin-bottom: 60px;
-    }
-
-    h1, h2 {
-      margin-bottom: 10px;
-    }
-
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-      gap: 20px;
-    }
-
-    .project-card {
-      background: white;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      background: #1f2937;
-      color: white;
-    }
-  </style>
+  <meta name="theme-color" content="#f5f4ef">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <header>
     <h1>Jadwin Manuel</h1>
-    <nav>
+    <nav aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <div class="container">
+  <main class="container">
 
     <section id="about">
 
-      <img src = Images/headshot.jpg style="width: 25%;">
-
-
+      <div class="portrait">
+        <img src="Images/headshot.jpg" alt="Jadwin Manuel" width="1428" height="2000" fetchpriority="high">
+      </div>
+      <div class="about-copy">
       <h2>About Me</h2>
       <p>
         Hello, welcome to my portfolio. My name is Jadwin, and I'm an engineer with 3 years of experience in Robotics, Autonomous Vehicles, and Geospatial Data Analysis. I've had the opportunity to work hands-on with several robotic systems throughout my education and career as an engineer, which has
         afforded me a diverse skillset in quickly prototyping robotic systems, designing low-voltage electrical circuits, and writing both high-level and low-level code for real-time applications. 
       </p>
+      </div>
     </section>
     <section id="education">
       <h2>Education</h2>
@@ -101,7 +43,8 @@
     <section id="projects">
       <h2>Projects</h2>
       <div class="projects">
-        <div class="project-card">
+        <article class="project-card project-card--featured">
+          <div class="project-copy">
           <h3>LADDER Geospatial Data Analysis App</h3>
           <p>LADDER is a data analysis app created with the goal in mind to assist farmers in making data-driven decisions by using their own farms' harvest data.<br>
           LADDER includes an autonomous John Deere downloader that utilizes John Deere's API to continously gather geospatial harvest data as farm operations were completed. Users could then use this data to aggregate/rasterize data points, perform spatial joins around soil sample points, and create topology maps of their fields.<br>
@@ -110,6 +53,9 @@
           <br>
           LADDER included other features such as auto report generation, user-friendly data plotting, and soil data enrichment (using web soil surveys API). 
 
+          </p>
+          </div>
+          <div class="project-skills">
           <h4>Skills Used:</h4>
           <ul>
               <li>Python</li>
@@ -121,9 +67,68 @@
               <li>Docker</li>
 
           </ul>
-        </p>
-        </div>
-        <div class="project-card">
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-copy">
+            <h3>Prototype Orchestrator</h3>
+            <p>An AI-assisted electronics prototyping workflow that connects a device concept to editable schematics, routed PCBs, Arduino firmware, parametric enclosures, and rendered product B-roll.</p>
+            <p>A Python build runner coordinates KiCad, Arduino CLI, OpenSCAD, Blender, and FFmpeg from a shared project specification. Build manifests, dependency hashes, and stage logs support inspectable outputs and incremental rebuilds.</p>
+            <p>The shower-timer showcase demonstrates an assembled product, an exploded enclosure and PCB, and an animated LED countdown. These are digital prototypes and visualizations, not physically validated products.</p>
+            <a class="project-link" href="https://github.com/jadwin1997/prototype_orchestrator">View on GitHub <span aria-hidden="true">↗</span></a>
+            <h4>Skills Used:</h4>
+            <ul>
+              <li>Python</li>
+              <li>AI-assisted Workflows</li>
+              <li>KiCad / PCB Design</li>
+              <li>Arduino CLI</li>
+              <li>OpenSCAD</li>
+              <li>Blender</li>
+              <li>FFmpeg</li>
+              <li>Build Automation</li>
+            </ul>
+          </div>
+          <figure class="project-media">
+            <video controls playsinline preload="none" poster="Images/prototype-orchestrator.jpg" aria-label="Rendered shower timer product showcase with exploded assembly and LED countdown">
+              <source src="Images/prototype-orchestrator.mp4" type="video/mp4">
+              <a href="Images/prototype-orchestrator.mp4">Watch the shower timer product showcase</a>.
+            </video>
+            <figcaption>Shower timer · rendered digital prototype. Animation illustrates intended operation, not tested hardware behavior.</figcaption>
+          </figure>
+        </article>
+        <article class="project-card">
+          <div class="project-copy">
+            <h3>22×22 LED Matrix Dashboard</h3>
+            <p>A Streamlit dashboard and Arduino firmware for controlling a 484-pixel WS2812B LED matrix. A Raspberry Pi 5 renders frames and sends them over USB to an ATmega328P Nano, while phones and laptops share controls through a local-network browser.</p>
+            <p>Features include YouTube video and playlist streaming, a clock, photo slideshows, and a shared drawing canvas. A background worker keeps the display running after browsers close, with synchronized controls across connected devices.</p>
+            <p>The serial protocol uses CRC-16 frame checks and acknowledgments. Firmware fits a single 1,452-byte LED buffer into the Nano's 2 KB SRAM, with practical output around 10–13 frames per second and an automatic blackout after valid frames stop arriving.</p>
+            <a class="project-link" href="https://github.com/jadwin1997/LED_Matrix_Dashboard">View on GitHub <span aria-hidden="true">↗</span></a>
+            <h4>Skills Used:</h4>
+            <ul>
+              <li>Python / Streamlit</li>
+              <li>Arduino / C++</li>
+              <li>Raspberry Pi</li>
+              <li>FastLED / WS2812B</li>
+              <li>USB Serial / CRC-16</li>
+              <li>PyAV / yt-dlp</li>
+              <li>Linux / systemd</li>
+              <li>Automated Testing</li>
+            </ul>
+          </div>
+          <figure class="project-media project-diagram">
+            <figcaption>System architecture</figcaption>
+            <div class="diagram-stage"><span>Control</span><strong>LAN browser</strong><small>Shared Streamlit dashboard</small></div>
+            <div class="diagram-stage"><span>Render</span><strong>Raspberry Pi 5</strong><small>Video · clock · gallery · drawing</small></div>
+            <div class="diagram-stage"><span>Drive</span><strong>Arduino Nano</strong><small>USB serial · CRC-16 · FastLED</small></div>
+            <div class="diagram-output">
+              <div class="matrix-grid" aria-hidden="true"></div>
+              <strong>22 × 22</strong>
+              <small>484 WS2812B pixels</small>
+            </div>
+          </figure>
+        </article>
+        <article class="project-card">
+          <div class="project-copy">
           <h3>Mobile PFAS Detection Rover</h3>
           <p>An Ardurover based vehicle capable of transition between water and land seamlessly. This rover was created to autonomously test bodies of water for microplastics.<br>
             A water intake system and water testing system was designed that kept the rovers sterile water control samples separate from test samples to avoid cross contamination.<br>
@@ -146,14 +151,17 @@
               <li>3D Printing</li>
               
           </ul>
-          <img src = Images/IMG_0715.jpeg style="width: 50%;">
-          <img src = Images/watertransfer.gif style="width: 50%;">
-
-        </div>
-        <div class="project-card">
+          </div>
+          <div class="project-media">
+            <img src="Images/IMG_0715.jpeg" alt="PFAS detection rover circuitry and water sampling hardware" loading="lazy" decoding="async">
+            <img src="Images/watertransfer.gif" alt="Rover water transfer system in operation" loading="lazy" decoding="async">
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-copy">
           <h3>ArduPilot Fixed Wing UAV</h3>
           <p>An ArduPilot-based fixed-wing UAV capable of autonomous, guided, and manual flight modes.</p>
-          <br>This UAV had features such as throw for takeoff, auto loitering failsafe mode, and differential thrust. 
+          <p>This UAV had features such as throw for takeoff, auto loitering failsafe mode, and differential thrust.</p>
           <h4>Skills Used:</h4>
             <ul>
                 <li>Drone Assembly and Wiring</li>
@@ -164,15 +172,20 @@
                 <li>Mission Planner</li>
 
             </ul>
-            <img src = Images/IMG_0756.jpeg style="width: 50%;">
-            <img src = Images/DroneFlip.gif style="width: 50%;">
-        </div>
-        <div class="project-card">
+          </div>
+          <div class="project-media">
+            <img src="Images/IMG_0756.jpeg" alt="Assembled ArduPilot fixed-wing UAV" loading="lazy" decoding="async">
+            <img src="Images/DroneFlip.gif" alt="Fixed-wing UAV flight demonstration" loading="lazy" decoding="async">
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-copy">
           <h3>Automated Logos Autonomous Field Painting Rover</h3>
           <p>An Ardurover based vehicle capable of painting fields for recreational sports events. This was for my final capstone senior design project in the Electrical and Computer Engineering department.<br>
           Automated Logos utilized an Ardurover flight controller and a RaspberryPi single board computer to give users an intuitive way to autonomously paint a large field. The user created their design using primative shapes. These shapes were then uploaded to the flight controller and converted into waypoints for an autonomous mission. 
           <br>
           Automated Logos used an RTK enabled GPS and was capable of centimeter level accuracy. 
+          </p>
           <h4>Skills Used:</h4>
             <ul>
                 <li>Circuit/PCB Design</li>
@@ -182,17 +195,21 @@
                 <li>Ardurover</li>
                 <li>Mission Planner</li>
                 <li>3D Printing</li>
-              <img src = Images/IMG_0285.jpeg style="width: 50%;">
-              <img src = Images/AutomatedLogos.gif style="width: 50%;">
             </ul>
-          </p>
-        </div>
-        <div class="project-card">
+          </div>
+          <div class="project-media">
+            <img src="Images/IMG_0285.jpeg" alt="Automated Logos autonomous field painting rover" loading="lazy" decoding="async">
+            <img src="Images/AutomatedLogos.gif" alt="Automated Logos rover painting a field" loading="lazy" decoding="async">
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-copy">
           <h3>IEEE SECON Hardware Competition 2023</h3>
           <p>An autonomous mobile robot capable of sweeping up rubber ducks and depositting them into a predetermined area. <br><br>
             This robot utilized a sensor fusion algorithm that fused the MPU, front IR sensor, and side IR sensors together using a complementary filter to estimate it's heading as well as its position on the field.<br>
             A "stuck-detection" function was created for this robot so it would accelerate forward to offset speed losses due to obstacles on the course.<br>This had the added benefit of moving the robot out of local minimums and maximums.
           </p>
+            <a class="project-link" href="https://github.com/jadwin1997/SECON2023">View on GitHub <span aria-hidden="true">↗</span></a>
             <h4>Skills Used:</h4>
             <ul>
                 <li>Circuit/PCB Design</li>
@@ -206,13 +223,15 @@
                 <li>Stepper Motors</li>
                 <li>3D Printing</li>
             </ul>
-            <img src = Images/seconducks.gif style="width: 50%;">
-            <img src = Images/secondepo.gif style="width: 50%;">
-            <img src = Images/3DBoard.PNG style="width: 50%;">
-
-          
-        </div>
-        <div class="project-card">
+          </div>
+          <div class="project-media project-media--three">
+            <img src="Images/seconducks.gif" alt="2023 SECON robot collecting rubber ducks" loading="lazy" decoding="async">
+            <img src="Images/secondepo.gif" alt="2023 SECON robot depositing rubber ducks" loading="lazy" decoding="async">
+            <img src="Images/3DBoard.PNG" alt="3D circuit board design for the SECON robot" loading="lazy" decoding="async">
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-copy">
           <h3>IEEE SECON Hardware Competition 2022</h3>
           <p>An autonomous non-gps guided robot capable of retrieving bead necklaces and throwing them into nets.<br>
             This robot utilized a RaspberryPi, an Arduino, and 2 RaspberryPi cameras to navigate around a field and recognize when it has found a net to shoot into. 
@@ -220,6 +239,7 @@
             This robot used a mecanum drive train
 
           </p>
+            <a class="project-link" href="https://github.com/jadwin1997/secon2021-2022">View on GitHub <span aria-hidden="true">↗</span></a>
             <h4>Skills Used:</h4>
             <ul>
                 <li>Python, C++, Linux</li>
@@ -236,9 +256,12 @@
                 <li>3D Printing</li>
                 
             </ul>
-            <img src = Images/BartBot.PNG style="width: 50%;">
-            <img src = Images/BartBot.gif style="width: 50%;">
-        </div>
+          </div>
+          <div class="project-media">
+            <img src="Images/BartBot.PNG" alt="2022 SECON Mardi Gras themed robot" loading="lazy" decoding="async">
+            <img src="Images/BartBot.gif" alt="2022 SECON robot demonstration" loading="lazy" decoding="async">
+          </div>
+        </article>
 
 
       </div>
@@ -248,11 +271,14 @@
 
     <section id="contact">
       <h2>Contact</h2>
-      <p>Email: jadwinmanuel@gmail.com</p>
-      <p>LinkedIn: <a href=https://www.linkedin.com/in/jadwinmanuel>www.linkedin.com/in/jadwinmanuel</href></p>
+      <div class="contact-links">
+        <p><span>Email:</span> <a href="mailto:jadwinmanuel@gmail.com">jadwinmanuel@gmail.com</a></p>
+        <p><span>LinkedIn:</span> <a href="https://www.linkedin.com/in/jadwinmanuel">www.linkedin.com/in/jadwinmanuel</a></p>
+        <p><span>GitHub:</span> <a href="https://github.com/jadwin1997">github.com/jadwin1997</a></p>
+      </div>
     </section>
 
-  </div>
+  </main>
 
   <footer>
     <p>© 2026 Jadwin Manuel</p>
